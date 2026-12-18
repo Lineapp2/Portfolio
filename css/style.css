@@ -219,3 +219,48 @@ main { --hero-portrait-right: 2.5%; --hero-portrait-width: clamp(300px, 38vw, 48
   .limitless-reveal .project-card small { font-size: clamp(12px, 1.25vw, 19px); }
 }
 @keyframes limitless-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Mobilvisning */
+.pan-control, .board-back { display:none }
+@media (max-width:700px) {
+  .hero { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 8px; align-content:end; padding:0 6vw 20px; min-height:0 }
+  .hero-title { grid-column:1/-1; width:100vw; margin:0 -6vw; padding-top:120px }
+  .hero-portrait { position:relative; grid-column:1/-1; justify-self:end; right:auto; bottom:auto; margin-top:-9vw }
+  .hero-meta,.hero-cta { position:static; align-self:center }
+  .hero-meta { font-size:clamp(16px,5vw,25px) }
+  .hero-cta { width:min(35vw,158px); height:44px; font-size:clamp(11px,3.2vw,15px); text-align:center }
+  .projects { min-height:0 }
+  .projects .section-kicker { position:static; line-height:1 }
+  .projects h2 { font-size:clamp(26px,9.5vw,134px) }
+  .projects .project-cards { margin-top:32px; height:calc(100vw - 64px) }
+  .projects .project-card { height:100% }
+  .projects :is(.project-by-me,.project-horror) img {
+    position:absolute; top:50%; left:50%; width:265%; max-width:none; height:auto;
+    transform:translate(-50%,-50%) rotate(-90deg)
+  }
+  .projects .project-by-me { background:#f3f0e5 }
+  .projects .project-horror { background:var(--black) }
+  .projects .project-cocktail img { object-position:45% center }
+  .case-hero h1:has(span) { font-size:11vw; text-align:center; white-space:nowrap }
+  .case-hero h1 span { font-size:1.9em }
+  .case-hero .case-subtitle { margin:12px 0 0; text-align:center; font-size:min(7vw,28px) }
+  .case-hero :is(.next-project,.case-back) { width:42%; font-size:min(3.5vw,14px) }
+  .case-panel { grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere }
+  .case-panel h2 { font-size:min(6vw,32px) }
+  .tab-strip { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center }
+  .case-tabs { padding-inline:0; gap:10px; scrollbar-width:none }
+  .pan-control,.board-back { display:grid; place-items:center; background:var(--brown); color:var(--cream); border:0; border-radius:50px; width:44px; height:44px; font:22px Arial; cursor:pointer }
+  .tab-strip .pan-control { background:transparent; color:var(--brown) }
+  .pan-control:disabled { opacity:.3 }
+  .gallery-page { padding:0; min-height:0 }
+  .gallery-page :is(.site-header,.gallery-intro,.gallery-grid,.site-footer,.limitless-reveal) { display:none }
+  .limitless { display:block; position:relative }
+  .limitless-viewport { height:100vh; height:100dvh; overflow:auto; overscroll-behavior:contain }
+  .limitless-collage { display:block; width:max(1500px,210dvh); max-width:none; height:auto }
+  .limitless .pan-control,.board-back { position:absolute; box-shadow:0 2px 8px #0003 }
+  .board-back { left:12px; top:12px; width:auto; padding:0 16px; font-size:15px }
+  .pan-left,.pan-right { top:calc(50% - 22px) }
+  .pan-left { left:8px } .pan-right { right:8px }
+  .pan-up,.pan-down { left:calc(50% - 22px) }
+  .pan-up { top:12px } .pan-down { bottom:max(12px,env(safe-area-inset-bottom)) }
+}

@@ -116,3 +116,56 @@ document.querySelectorAll('.limitless').forEach((board) => {
     }, 3500);
   }
 });
+
+// Knapper supplerer almindelig scrolling med finger og tastatur.
+function addPanButton(parent, area, direction, icon, label, dx, dy) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'pan-control pan-' + direction;
+  button.textContent = icon;
+  button.setAttribute('aria-label', label);
+  if (direction === 'left') parent.prepend(button);
+  else parent.append(button);
+  button.onclick = () => area.scrollBy({
+    left: dx * area.clientWidth * .75, top: dy * area.clientHeight * .75,
+    behavior: reduceMotion ? 'instant' : 'smooth'
+  });
+  function update() {
+    const pos = dx ? area.scrollLeft : area.scrollTop;
+    const max = dx ? area.scrollWidth - area.clientWidth : area.scrollHeight - area.clientHeight;
+    button.disabled = dx + dy < 0 ? pos <= 1 : pos >= max - 1;
+  }
+  area.addEventListener('scroll', update, {passive:true});
+  new ResizeObserver(update).observe(area);
+  document.fonts.ready.then(update);
+  window.addEventListener('load', update);
+}
+document.querySelectorAll('.case-tabs').forEach(area => {
+  const strip = document.createElement('div');
+  strip.className = 'tab-strip';
+  area.before(strip);
+  strip.append(area);
+  addPanButton(strip, area, 'left', '←', 'Vis tidligere kategorier', -1, 0);
+  addPanButton(strip, area, 'right', '→', 'Vis flere kategorier', 1, 0);
+});
+document.querySelectorAll('.limitless').forEach(board => {
+  const area = board.querySelector('.limitless-viewport');
+  const back = document.createElement('a');
+  back.href = '../index.html?skipIntro#projekter';
+  back.textContent = '← Tilbage';
+  back.className = 'board-back';
+  board.append(back);
+  function centerBoard() {
+    if (desktopLayout.matches) return;
+    area.scrollLeft = (area.scrollWidth - area.clientWidth) / 2;
+    area.scrollTop = (area.scrollHeight - area.clientHeight) / 2;
+  }
+  const image = area.querySelector('img');
+  if (image.complete) centerBoard();
+  else image.addEventListener('load', centerBoard);
+  desktopLayout.addEventListener('change', centerBoard);
+  addPanButton(board, area, 'left', '←', 'Rul til venstre', -1, 0);
+  addPanButton(board, area, 'right', '→', 'Rul til højre', 1, 0);
+  addPanButton(board, area, 'up', '↑', 'Rul op', 0, -1);
+  addPanButton(board, area, 'down', '↓', 'Rul ned', 0, 1);
+});
