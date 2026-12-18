@@ -221,7 +221,7 @@ main { --hero-portrait-right: 2.5%; --hero-portrait-width: clamp(300px, 38vw, 48
 @keyframes limitless-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* Mobilvisning */
-.pan-control, .board-back { display:none }
+.pan-control { display:none }
 @media (max-width:700px) {
   .hero { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 8px; align-content:end; padding:0 6vw 20px; min-height:0 }
   .hero-title { grid-column:1/-1; width:100vw; margin:0 -6vw; padding-top:120px }
@@ -249,18 +249,20 @@ main { --hero-portrait-right: 2.5%; --hero-portrait-width: clamp(300px, 38vw, 48
   .case-panel h2 { font-size:min(6vw,32px) }
   .tab-strip { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; align-items:center }
   .case-tabs { padding-inline:0; gap:10px; scrollbar-width:none }
-  .pan-control,.board-back { display:grid; place-items:center; background:var(--brown); color:var(--cream); border:0; border-radius:50px; width:44px; height:44px; font:22px Arial; cursor:pointer }
+  .pan-control { display:grid; place-items:center; background:var(--brown); color:var(--cream); border:0; border-radius:50px; width:44px; height:44px; font:22px Arial; cursor:pointer }
   .tab-strip .pan-control { background:transparent; color:var(--brown) }
   .pan-control:disabled { opacity:.3 }
   .gallery-page { padding:0; min-height:0 }
-  .gallery-page :is(.site-header,.gallery-intro,.gallery-grid,.site-footer,.limitless-reveal) { display:none }
+  .gallery-page .site-header { position:relative; height:96px; align-items:center; background:var(--cream) }
+  .menu-toggle { position:relative; z-index:1; min-width:44px; min-height:44px }
+  .gallery-page :is(.gallery-intro,.gallery-grid,.site-footer,.limitless-reveal) { display:none }
   .limitless { display:block; position:relative }
-  .limitless-viewport { height:100vh; height:100dvh; overflow:auto; overscroll-behavior:contain }
+  .limitless-viewport { height:calc(100vh - 96px); height:calc(100dvh - 96px); overflow:auto; overscroll-behavior:contain }
   .limitless-collage { display:block; width:max(1500px,210dvh); max-width:none; height:auto }
-  .limitless .pan-control,.board-back { position:absolute; box-shadow:0 2px 8px #0003 }
-  .board-back { left:12px; top:12px; width:auto; padding:0 16px; font-size:15px }
+  .limitless .pan-control { position:absolute; box-shadow:0 2px 8px #0003 }
   .pan-left,.pan-right { top:calc(50% - 22px) }
   .pan-left { left:8px } .pan-right { right:8px }
   .pan-up,.pan-down { left:calc(50% - 22px) }
   .pan-up { top:12px } .pan-down { bottom:max(12px,env(safe-area-inset-bottom)) }
 }
+@media (min-width:701px) { .main-navigation .mobile-skills-link { display:none } }

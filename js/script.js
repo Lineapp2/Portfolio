@@ -1,6 +1,26 @@
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.main-navigation');
 
+// Samme sektionslinks i menu og footer på alle skærmstørrelser.
+const desktopLayout = window.matchMedia('(min-width: 701px)');
+const homePrefix = document.querySelector('#hero-title') ? '' : '../index.html';
+const sections = new Map([
+  ['projekter', 'projekter'], ['om mig', 'om-mig'], ['kompetencer', 'kompetencer'],
+  ['kontakt mig', 'kontakt'], ['kontakt', 'kontakt']
+]);
+const menuLinks = Array.from(navigation?.querySelectorAll('a') || []);
+const labelOf = link => link.textContent.trim().toLowerCase();
+if (!menuLinks.some(link => labelOf(link) === 'kompetencer')) {
+  const skills = document.createElement('a');
+  skills.textContent = 'kompetencer';
+  skills.className = 'mobile-skills-link';
+  menuLinks.find(link => sections.get(labelOf(link)) === 'kontakt')?.before(skills);
+}
+document.querySelectorAll('.main-navigation a, .site-footer nav a').forEach(link => {
+  const target = sections.get(labelOf(link));
+  if (target) link.setAttribute('href', homePrefix + '#' + target);
+});
+
 menuButton?.addEventListener('click', () => {
   const isOpen = navigation.classList.toggle('is-open');
   menuButton.setAttribute('aria-expanded', String(isOpen));
@@ -22,35 +42,6 @@ if (document.body.classList.contains('intro-active') && !reduceMotion && !skipIn
 } else {
   document.body.classList.remove('intro-active');
 }
-
-function updateDesktopSectionLinks() {
-  const isDesktop = window.matchMedia('(min-width: 701px)').matches;
-  document.querySelectorAll('.main-navigation a').forEach((link) => {
-    if (!link.dataset.mobileHref) link.dataset.mobileHref = link.getAttribute('href');
-    const label = link.textContent.trim().toLowerCase();
-    const target = { projekter: 'projekter', 'om mig': 'om-mig', kompetencer: 'kompetencer', 'kontakt mig': 'kontakt' }[label];
-    const onHome = window.location.pathname.endsWith('/index.html') || window.location.pathname.endsWith('/');
-    if (isDesktop && target && onHome) {
-      link.setAttribute('href', `#${target}`);
-    } else if (isDesktop && target && !window.location.pathname.endsWith('/index.html') && !window.location.pathname.endsWith('/')) {
-      link.setAttribute('href', `../index.html#${target}`);
-    } else if (link.dataset.mobileHref) {
-      link.setAttribute('href', link.dataset.mobileHref);
-    }
-  });
-}
-updateDesktopSectionLinks();
-window.addEventListener('resize', updateDesktopSectionLinks);
-
-const desktopLayout = window.matchMedia('(min-width: 701px)');
-function updateFooterLinks() {
-  document.querySelectorAll('.site-footer a[data-mobile-href]').forEach((link) => {
-    link.dataset.desktopHref ||= link.getAttribute('href');
-    link.href = desktopLayout.matches ? link.dataset.desktopHref : link.dataset.mobileHref;
-  });
-}
-updateFooterLinks();
-desktopLayout.addEventListener('change', updateFooterLinks);
 
 document.querySelectorAll('.case-tabs').forEach((tabList) => {
   const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
@@ -150,11 +141,6 @@ document.querySelectorAll('.case-tabs').forEach(area => {
 });
 document.querySelectorAll('.limitless').forEach(board => {
   const area = board.querySelector('.limitless-viewport');
-  const back = document.createElement('a');
-  back.href = '../index.html?skipIntro#projekter';
-  back.textContent = '← Tilbage';
-  back.className = 'board-back';
-  board.append(back);
   function centerBoard() {
     if (desktopLayout.matches) return;
     area.scrollLeft = (area.scrollWidth - area.clientWidth) / 2;
